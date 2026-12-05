@@ -19,6 +19,12 @@ func test_ready_creates_type_timer() -> void:
 	assert_object(editor.type_timer).is_not_null()
 	assert_object(editor.type_timer).is_instanceof(Timer)
 
+func test_ready_creates_spell_check_controller() -> void:
+	if not editor.spell_check:
+		await get_tree().process_frame
+	assert_object(editor.spell_check).is_instanceof(SpellCheckController)
+	assert_int(editor.get_menu().get_item_index(SpellCheckController.MENU_ROOT_ID)).is_greater_equal(0)
+
 func test_type_timer_configured_correctly() -> void:
 	assert_float(editor.type_timer.wait_time).is_equal(0.3)
 	assert_bool(editor.type_timer.one_shot).is_true()

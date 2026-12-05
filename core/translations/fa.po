@@ -420,6 +420,18 @@ msgstr "اسناد آنلاین"
 msgid "menu.help.about"
 msgstr "درباره"
 
+msgid "Spelling"
+msgstr "املا"
+
+msgid "No suggestions"
+msgstr "پیشنهادی نیست"
+
+msgid "Ignore “{0}”"
+msgstr "نادیده گرفتن «{0}»"
+
+msgid "Add “{0}” to dictionary"
+msgstr "افزودن «{0}» به واژه‌نامه"
+
 #~ msgid "menu.edit.insert_snippet"
 #~ msgstr "درج قطعه"
 

@@ -7,6 +7,8 @@ signal type_timer_timeout
 
 ## Internal type timer to avoid proccess file when user type text.
 var type_timer := Timer.new()
+## Offline spell checker for this document.
+var spell_check: SpellCheckController
 
 func _ready() -> void:
 	type_timer.wait_time = 0.3
@@ -17,6 +19,12 @@ func _ready() -> void:
 	set_gutter_clickable(0, true)
 	gutter_clicked.connect(_on_gutter_clicked)
 	text_changed.connect(_on_text_changed)
+	_initialize_spell_check.call_deferred()
+
+
+func _draw() -> void:
+	if spell_check:
+		spell_check.draw_markers()
 
 
 ## Returns char index in [param line] and [param column], useful for [String]-based functions.
@@ -57,6 +65,14 @@ func get_caret_global_draw_pos(caret_index: int = 0, center := false) -> Vector2
 ## Restarts type timer at each text change.
 func _on_text_changed() -> void:
 	type_timer.start()
+
+
+func _initialize_spell_check() -> void:
+	if spell_check:
+		return
+	spell_check = SpellCheckController.new()
+	add_child(spell_check, false, Node.INTERNAL_MODE_FRONT)
+	spell_check.setup(self)
 
 
 func _on_gutter_clicked(line: int, gutter: int) -> void:

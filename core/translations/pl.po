@@ -421,6 +421,18 @@ msgstr "Dokumentacja online"
 msgid "menu.help.about"
 msgstr "Informacje o programie"
 
+msgid "Spelling"
+msgstr "Pisownia"
+
+msgid "No suggestions"
+msgstr "Brak sugestii"
+
+msgid "Ignore “{0}”"
+msgstr "Ignoruj „{0}”"
+
+msgid "Add “{0}” to dictionary"
+msgstr "Dodaj „{0}” do słownika"
+
 #~ msgid "menu.edit.insert_snippet"
 #~ msgstr "Wstaw fragment"
 

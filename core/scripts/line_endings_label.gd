@@ -16,8 +16,9 @@ func _on_document_changed(_doc: EditorDocument) -> void:
 
 
 func _update_label() -> void:
-	var _is_enable: bool = Settings.get_setting("edit", "normalize_line_endings")
-	var _char: String = str(Settings.get_setting("edit", "line_endings"))
+	# This node can become ready before the line-ending action script defines its presets.
+	var _is_enable: bool = Settings.get_setting("edit", "normalize_line_endings", true)
+	var _char: String = str(Settings.get_setting("edit", "line_endings", "LF"))
 	if not _char in S.LINE_ENDINGS:
 		# An old build could store a value that is not a real line ending, it shows the default.
 		_char = S.LINE_ENDINGS[0]

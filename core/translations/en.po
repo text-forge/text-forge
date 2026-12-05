@@ -420,6 +420,18 @@ msgstr "Online Docs"
 msgid "menu.help.about"
 msgstr "About"
 
+msgid "Spelling"
+msgstr "Spelling"
+
+msgid "No suggestions"
+msgstr "No suggestions"
+
+msgid "Ignore “{0}”"
+msgstr "Ignore “{0}”"
+
+msgid "Add “{0}” to dictionary"
+msgstr "Add “{0}” to dictionary"
+
 #~ msgid "menu.edit.insert_snippet"
 #~ msgstr "Insert Snippet"
 

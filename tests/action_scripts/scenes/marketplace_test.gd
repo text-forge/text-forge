@@ -15,8 +15,10 @@ var test_change_theme_no_duplicate_signal__signal_count := 0
 var test_theme_setting_with_same_value_no_signal__signal_emitted := false
 
 func before_test() -> void:
-	# Store original theme
-	pass
+	# The app normally defines this in Core._ready(), which does not run in an isolated suite.
+	var core := Core.new()
+	core._define_presets()
+	core.free()
 
 func after_test() -> void:
 	# Restore original theme if needed
