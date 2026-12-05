@@ -4,6 +4,8 @@ extends Object
 
 ## Path to UI configurations.
 const MAIN_UI_DATA = "res://data/main_ui.ini"
+## Bundled common-English spelling dictionary.
+const ENGLISH_DICTIONARY = "res://data/dictionaries/en.txt"
 ## Saved recent files list.
 const RECENT_FILES_DATA = "user://recent_files.txt"
 ## Saved recent projects list.

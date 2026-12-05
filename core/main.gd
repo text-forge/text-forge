@@ -172,6 +172,12 @@ func _define_presets() -> void:
 	Settings.define_preset("editor_ui", "filter_brightness", 1.0)
 	# 5. Language
 	Settings.define_preset("editor_ui", "interface_language", "en")
+	# 6. Spell check
+	Settings.define_preset("spell_check", "enabled", true)
+	Settings.define_preset("spell_check", "language", "en")
+	Settings.define_preset("spell_check", "file_extensions", ["txt", "md", "markdown"])
+	Settings.define_preset("spell_check", "custom_words", [])
+	Settings.define_preset("spell_check", "ignored_words", [])
 
 
 ## Loads core-related settings. This function supports dynamic reload for mode, theme, and indentation.

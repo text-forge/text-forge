@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning (2.0)](https://semver.org/spec/
 
 ## [unreleased]
 
+### Added
+- **Spell Check:** offline English checking for plain-text and Markdown files, with inline markers, suggestions, ignored words, custom dictionaries, and preferences ([#55](https://github.com/text-forge/text-forge/issues/55))
+
 ## [v0.5-stable] - 2026-10-21
 
 ### Added

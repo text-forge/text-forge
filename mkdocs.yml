@@ -22,6 +22,7 @@ nav:
       - Templates: templates.md
       - Menus: menus.md
       - Themes: themes.md
+      - Spell Check: spell_check.md
   - Architecture:
       - Data Driven UI: data_driven_ui.md
       - Object Oriented Design: object_oriented_design.md

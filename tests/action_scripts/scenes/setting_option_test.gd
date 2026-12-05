@@ -17,6 +17,12 @@ func before_test() -> void:
 		Settings.settings.erase_section(test_section)
 	if Settings.presets.has_section(test_section):
 		Settings.presets.erase_section(test_section)
+	Notif.register_notification(
+		"invalid_setting_type",
+		Notif.Type.ERR,
+		"Invalid Setting Type!",
+		"There is no support for type {0} (in {1} > {2})"
+	)
 
 	# Create a new SettingOption instance
 	setting_option = load(__source.replace(".gd", ".tscn")).instantiate()

@@ -14,6 +14,7 @@ var test_section := "edit"
 var test_initialize_connects_to_settings_changed__signal_received := false
 
 func before_test() -> void:
+	Settings.define_preset(test_section, "line_endings", "LF")
 	# Setup test menu
 	test_menu = auto_free(PopupMenu.new())
 	test_menu.add_item("Use LF", 100)

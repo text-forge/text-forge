@@ -10,8 +10,10 @@ const __source = 'res://core/main.gd'
 var test_section := "editor_ui"
 
 func before_test() -> void:
-	# Store original values
-	pass
+	# The app normally defines these in Core._ready(), which does not run in an isolated suite.
+	var core := Core.new()
+	core._define_presets()
+	core.free()
 
 func after_test() -> void:
 	# Restore original UI filter settings
@@ -94,6 +96,20 @@ func test_theme_preset_exists() -> void:
 func test_theme_default_value() -> void:
 	var default = Settings.get_default(test_section, "theme_name")
 	assert_str(default).is_equal("dark")
+
+func test_spell_check_presets_defined() -> void:
+	assert_bool(Settings.presets.has_section_key("spell_check", "enabled")).is_true()
+	assert_bool(Settings.presets.has_section_key("spell_check", "language")).is_true()
+	assert_bool(Settings.presets.has_section_key("spell_check", "file_extensions")).is_true()
+	assert_bool(Settings.presets.has_section_key("spell_check", "custom_words")).is_true()
+	assert_bool(Settings.presets.has_section_key("spell_check", "ignored_words")).is_true()
+
+func test_spell_check_defaults() -> void:
+	assert_bool(Settings.get_default("spell_check", "enabled")).is_true()
+	assert_str(Settings.get_default("spell_check", "language")).is_equal("en")
+	assert_array(Settings.get_default("spell_check", "file_extensions")).contains_exactly(
+		["txt", "md", "markdown"]
+	)
 
 func test_ui_filter_settings_independent() -> void:
 	# Verify that changing one filter setting doesn't affect others
